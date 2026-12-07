@@ -1,0 +1,8 @@
+{
+  "repo": "sairohitp/counter",
+  "branch": "main",
+  "title": "Tally Counter",
+  "description": "Tally counter for the browser and the terminal: adjustable step, keyboard shortcuts and a count saved between visits.",
+  "accent": "#d9480f",
+  "app": "https://sairohitp.github.io/counter/"
+}
