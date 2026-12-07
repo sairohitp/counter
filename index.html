@@ -1,27 +1,33 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" type="text/css" href="index.css">
-    <title>Counter</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tally counter with keyboard shortcuts, adjustable step and a saved count.">
+  <title>Tally Counter</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <main>
-        <h3 id="value">0</h3>
-        <div class="container">
-            <button class="btn increaseBtn">Increase</button>
-            <button class="btn resetBtn">Reset</button>
-            <button class="btn decreaseBtn">Decrease</button>
-        </div>
-    </main>
-    
-    <div id="link">
-        <a href="about.html"><p>About</p></a>
+  <main class="app">
+    <header class="bar">
+      <h1>Tally Counter</h1>
+      <a href="https://github.com/sairohitp/counter">Source</a>
+    </header>
+
+    <output id="value" class="value" aria-live="polite">0</output>
+
+    <div class="controls">
+      <button type="button" data-op="dec" aria-label="Decrease">&minus;</button>
+      <button type="button" data-op="inc" class="primary" aria-label="Increase">+</button>
     </div>
 
-    <script src="index.js"></script>
-</body>
+    <div class="row">
+      <label>Step <input id="step" type="number" min="1" value="1" inputmode="numeric"></label>
+      <button type="button" data-op="reset" class="quiet">Reset to 0</button>
+    </div>
 
+    <p class="hint">Keys: <kbd>+</kbd> <kbd>&minus;</kbd> <kbd>0</kbd>. The count is saved in this browser.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
 </html>
