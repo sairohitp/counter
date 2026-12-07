@@ -1,35 +1,42 @@
 ## Tally Counter
 
-A tally counter for the browser and the terminal. Count up or down by any step, reset in one key, and keep your count between visits.
+Tally counter for the browser and the terminal: adjustable step, keyboard shortcuts and a count saved between visits.
 
-Live app: https://sairohitp.github.io/counter/
+- Live app: https://sairohitp.github.io/counter/
+- Project page: https://sairohitp.github.io/counter/project/
+- All projects: https://sairohitp.github.io/portfolio/
 
 ### Features
 
-- Increase and decrease by a step you choose
-- Keyboard shortcuts: `+` or Up to increase, `-` or Down to decrease, `0` to reset
-- Positive counts show in green, negative in red
-- Count is saved in the browser with `localStorage`
-- A terminal version in `cli/tally.py`
+- Increase or decrease by a step you choose
+- Keyboard shortcuts: + or Up, - or Down, 0 to reset
+- Green for positive counts, red for negative
+- Count saved in the browser with localStorage
+- Terminal version with unit tests in cli/
+
+### Tech stack
+
+HTML, CSS and JavaScript, with a Python command-line version.
 
 ### Run locally
 
 | Task | Command |
 |---|---|
-| Serve the web app | `make serve` then open http://localhost:8000 |
-| Run the CLI | `python3 cli/tally.py` |
+| Open the app | `python3 -m http.server 8000`, then visit http://localhost:8000 |
+| Build the project page | `make site` |
+| Preview the project page | `make serve`, then visit http://localhost:8000 |
 | Run the tests | `make test` |
-| Run in Docker | `make docker` then open http://localhost:8080 |
+| Run in Docker | `make docker`, then visit http://localhost:8080 |
 
 ### Project structure
 
-| Path | Purpose |
+| Path | Contents |
 |---|---|
-| `index.html`, `style.css`, `app.js` | The web app |
-| `cli/` | Terminal version and its tests |
-| `scripts/serve.sh` | Local static server |
-| `Dockerfile` | Serves the app with nginx |
-
-### License
-
-Free to use and adapt.
+| `Dockerfile` | Builds the project page and serves it with nginx |
+| `Makefile` | Shortcuts: `make site`, `make serve`, `make test`, `make docker` |
+| `README.md` | This file |
+| `app.js` | File |
+| `cli` | Folder |
+| `index.html` | App entry page |
+| `scripts` | `build_site.py` builds the project page; `serve.sh` previews it |
+| `style.css` | File |
